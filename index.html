@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>George Varughese — Software & Hardware Test Engineer · Dyson UAE</title>
+<style>
+  :root {
+    --purple: #4A0072;
+    --purple-light: #7B1FA2;
+    --purple-pale: #F3E5F5;
+    --purple-mid: #CE93D8;
+    --white: #ffffff;
+    --off-white: #FAF7FC;
+    --text: #1a1a2e;
+    --muted: #666680;
+    --border: #e0d8e8;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; background: var(--off-white); color: var(--text); line-height: 1.65; }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; width: 100%; background: var(--purple); z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 2.5rem; height: 60px; box-shadow: 0 2px 12px rgba(74,0,114,0.4);
+  }
+  .nav-name { color: white; font-weight: 700; font-size: 1rem; letter-spacing: 0.04em; }
+  .nav-links { display: flex; gap: 1.8rem; }
+  .nav-links a { color: rgba(255,255,255,0.82); text-decoration: none; font-size: 0.875rem; font-weight: 500; transition: color 0.2s; }
+  .nav-links a:hover { color: white; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh; display: flex; align-items: center; justify-content: center;
+    background: linear-gradient(135deg, var(--purple) 0%, #2d0045 60%, #1a0028 100%);
+    padding: 5rem 2rem 3rem;
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: ''; position: absolute; top: -200px; right: -200px;
+    width: 600px; height: 600px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(206,147,216,0.12) 0%, transparent 70%);
+  }
+  .hero-inner { max-width: 820px; text-align: center; position: relative; z-index: 1; }
+  .hero-tag {
+    display: inline-block; background: rgba(255,255,255,0.1); color: var(--purple-mid);
+    border: 1px solid rgba(206,147,216,0.35); border-radius: 20px;
+    padding: 0.3rem 1.1rem; font-size: 0.8rem; letter-spacing: 0.1em; text-transform: uppercase;
+    margin-bottom: 1.4rem; font-weight: 600;
+  }
+  .hero h1 { color: white; font-size: clamp(2.4rem, 6vw, 3.8rem); font-weight: 800; line-height: 1.12; margin-bottom: 0.8rem; }
+  .hero h1 span { color: var(--purple-mid); }
+  .hero-role { color: rgba(255,255,255,0.75); font-size: 1.1rem; margin-bottom: 0.5rem; letter-spacing: 0.03em; }
+  .hero-sub { color: rgba(255,255,255,0.5); font-size: 0.9rem; margin-bottom: 2.4rem; }
+  .hero-badges { display: flex; flex-wrap: wrap; gap: 0.6rem; justify-content: center; margin-bottom: 2.6rem; }
+  .badge {
+    background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.18);
+    color: rgba(255,255,255,0.88); border-radius: 6px; padding: 0.35rem 0.85rem;
+    font-size: 0.78rem; font-weight: 500;
+  }
+  .hero-cta { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+  .btn-primary {
+    background: white; color: var(--purple); border: none; border-radius: 8px;
+    padding: 0.75rem 1.8rem; font-size: 0.95rem; font-weight: 700; cursor: pointer;
+    text-decoration: none; transition: transform 0.15s, box-shadow 0.15s;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.25);
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 24px rgba(0,0,0,0.3); }
+  .btn-outline {
+    background: transparent; color: white; border: 1.5px solid rgba(255,255,255,0.5);
+    border-radius: 8px; padding: 0.75rem 1.8rem; font-size: 0.95rem; font-weight: 600;
+    cursor: pointer; text-decoration: none; transition: border-color 0.15s, background 0.15s;
+  }
+  .btn-outline:hover { border-color: white; background: rgba(255,255,255,0.06); }
+
+  /* SECTIONS */
+  section { padding: 5rem 2rem; }
+  .container { max-width: 960px; margin: 0 auto; }
+  .section-title {
+    font-size: 1.7rem; font-weight: 800; color: var(--purple); margin-bottom: 0.4rem;
+    padding-bottom: 0.6rem; border-bottom: 3px solid var(--purple-mid); display: inline-block;
+  }
+  .section-sub { color: var(--muted); font-size: 0.92rem; margin-bottom: 2.4rem; }
+
+  /* WHY DYSON */
+  .why-dyson { background: white; }
+  .why-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.4rem; margin-top: 2rem; }
+  .why-card {
+    background: var(--purple-pale); border-radius: 12px; padding: 1.6rem;
+    border-left: 4px solid var(--purple);
+  }
+  .why-card h3 { color: var(--purple); font-size: 1rem; font-weight: 700; margin-bottom: 0.5rem; }
+  .why-card p { color: var(--text); font-size: 0.88rem; line-height: 1.6; }
+
+  /* SKILLS */
+  .skills { background: var(--off-white); }
+  .skills-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.2rem; }
+  .skill-card {
+    background: white; border-radius: 10px; padding: 1.3rem 1.5rem;
+    border: 1px solid var(--border); transition: box-shadow 0.2s, transform 0.2s;
+  }
+  .skill-card:hover { box-shadow: 0 4px 20px rgba(74,0,114,0.1); transform: translateY(-2px); }
+  .skill-label { font-size: 0.75rem; font-weight: 700; color: var(--purple); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 0.4rem; }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+  .skill-tag {
+    background: var(--purple-pale); color: var(--purple-light); border-radius: 4px;
+    padding: 0.2rem 0.55rem; font-size: 0.76rem; font-weight: 500;
+  }
+
+  /* EXPERIENCE */
+  .experience { background: white; }
+  .exp-item { margin-bottom: 2.4rem; padding-bottom: 2.4rem; border-bottom: 1px solid var(--border); }
+  .exp-item:last-child { border-bottom: none; margin-bottom: 0; }
+  .exp-header { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.5rem; }
+  .exp-title { font-size: 1.05rem; font-weight: 700; color: var(--purple); }
+  .exp-company { font-size: 0.88rem; color: var(--muted); margin-bottom: 0.8rem; }
+  .exp-date { font-size: 0.8rem; background: var(--purple-pale); color: var(--purple); border-radius: 20px; padding: 0.2rem 0.75rem; font-weight: 600; white-space: nowrap; }
+  .exp-bullets { list-style: none; }
+  .exp-bullets li { padding: 0.25rem 0 0.25rem 1.2rem; font-size: 0.88rem; color: var(--text); position: relative; }
+  .exp-bullets li::before { content: '▸'; position: absolute; left: 0; color: var(--purple-mid); font-size: 0.8rem; }
+  .highlight-stat {
+    display: inline-block; background: linear-gradient(135deg, var(--purple), var(--purple-light));
+    color: white; border-radius: 6px; padding: 0.15rem 0.6rem; font-weight: 700; font-size: 0.82rem; margin: 0 0.1rem;
+  }
+
+  /* VALUES */
+  .values { background: var(--off-white); }
+  .values-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.2rem; }
+  .value-card {
+    background: white; border-radius: 12px; padding: 1.5rem;
+    border-top: 4px solid var(--purple); box-shadow: 0 2px 8px rgba(74,0,114,0.06);
+  }
+  .value-name { font-size: 0.85rem; font-weight: 800; color: var(--purple); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 0.6rem; }
+  .value-body { font-size: 0.86rem; color: var(--muted); line-height: 1.6; }
+
+  /* PROGRAMMES */
+  .programmes { background: white; }
+  .prog-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1.1rem; }
+  .prog-card {
+    background: var(--purple); color: white; border-radius: 12px; padding: 1.4rem;
+    text-align: center; transition: transform 0.2s;
+  }
+  .prog-card:hover { transform: translateY(-3px); }
+  .prog-icon { font-size: 2rem; margin-bottom: 0.6rem; }
+  .prog-name { font-size: 0.9rem; font-weight: 700; margin-bottom: 0.3rem; }
+  .prog-desc { font-size: 0.78rem; color: var(--purple-mid); line-height: 1.5; }
+
+  /* PROFILE */
+  .profile { background: linear-gradient(135deg, var(--purple) 0%, #2d0045 100%); color: white; }
+  .profile .section-title { color: white; border-color: var(--purple-mid); }
+  .profile-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.4rem; margin-top: 1.5rem; }
+  .profile-item { display: flex; gap: 1rem; }
+  .profile-icon { font-size: 1.4rem; flex-shrink: 0; }
+  .profile-label { font-size: 0.75rem; text-transform: uppercase; color: var(--purple-mid); font-weight: 600; letter-spacing: 0.08em; }
+  .profile-value { font-size: 0.92rem; color: rgba(255,255,255,0.9); margin-top: 0.15rem; }
+
+  /* FOOTER */
+  footer { background: #1a0028; color: rgba(255,255,255,0.5); text-align: center; padding: 2rem; font-size: 0.8rem; }
+  footer strong { color: rgba(255,255,255,0.8); }
+
+  @media (max-width: 600px) {
+    .why-grid, .profile-grid { grid-template-columns: 1fr; }
+    nav { padding: 0 1.2rem; }
+    .nav-links { gap: 1rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-name">George Varughese</div>
+  <div class="nav-links">
+    <a href="#why">Why Dyson</a>
+    <a href="#experience">Experience</a>
+    <a href="#skills">Skills</a>
+    <a href="#values">Values</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-tag">Application Portfolio · Dyson UAE · April 2026</div>
+    <h1>George <span>Varughese</span></h1>
+    <p class="hero-role">Software & Hardware Test Engineer</p>
+    <p class="hero-sub">Systems Integration · Product Quality · Dubai, UAE</p>
+    <div class="hero-badges">
+      <span class="badge">AWS Certified Cloud Practitioner</span>
+      <span class="badge">McKinsey Forward Programme</span>
+      <span class="badge">Oxford ML Summer School</span>
+      <span class="badge">HPAIR Harvard Delegate</span>
+      <span class="badge">MIT-Founded Startup Experience</span>
+      <span class="badge">UAE Residence Visa · Immediate Start</span>
+    </div>
+    <div class="hero-cta">
+      <a href="mailto:georgevjr03@gmail.com" class="btn-primary">Contact George</a>
+      <a href="#experience" class="btn-outline">View Experience ↓</a>
+    </div>
+  </div>
+</section>
+
+<!-- WHY DYSON -->
+<section class="why-dyson" id="why">
+  <div class="container">
+    <div class="section-title">Why Dyson</div>
+    <p class="section-sub">Genuine passion for Dyson's engineering philosophy — not a job search outcome</p>
+    <div class="why-grid">
+      <div class="why-card">
+        <h3>Engineering from First Principles</h3>
+        <p>Dyson's refusal to accept conventional solutions — from 5,127 cyclone prototypes to reinventing the hairdryer — reflects exactly the engineering discipline I want to test to. Products built without compromise demand test engineers who hold themselves to the same standard.</p>
+      </div>
+      <div class="why-card">
+        <h3>Dyson UAE at Dubai Design District</h3>
+        <p>Dyson's UAE presence at D3 is not a satellite office — it is a genuine part of Dyson's global innovation infrastructure. Supporting that operation as a test engineer, ensuring the hardware and software meets Dyson's exacting standard, is precisely the role I want to be in.</p>
+      </div>
+      <div class="why-card">
+        <h3>The Dyson Institute Model</h3>
+        <p>Dyson's engineer-as-owner philosophy — engineers who build, test, and take full responsibility for what they create — resonates deeply. My approach to technical work has always been ownership-first: diagnose accurately, fix the root cause, document everything, verify it works.</p>
+      </div>
+      <div class="why-card">
+        <h3>Hardware + Software at the Frontier</h3>
+        <p>Dyson's product portfolio demands test engineers who can work across the hardware-software boundary — from motor control and sensor data to embedded firmware and cloud connectivity. That cross-domain testing capability is exactly what my background covers.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="experience" id="experience">
+  <div class="container">
+    <div class="section-title">Professional Experience</div>
+    <p class="section-sub">Live production environments · Government-sector clients · Mission-critical systems</p>
+
+    <div class="exp-item">
+      <div class="exp-header">
+        <div>
+          <div class="exp-title">IT Systems & Infrastructure Engineer</div>
+          <div class="exp-company">Reach Group · Dubai, UAE</div>
+        </div>
+        <div class="exp-date">May 2025 – Present</div>
+      </div>
+      <ul class="exp-bullets">
+        <li>Primary technical support and testing contact for UAE government-sector clients — managing hardware, software, network, and integration fault diagnosis across multi-site environments</li>
+        <li>Test and validate server-side API integrations and data pipelines: functional checks, error-case testing, authentication validation, and data transformation verification across TCP/IP environments</li>
+        <li>Proactively monitor live IT infrastructure; conduct system health checks, firmware/driver validation, and configuration audits — identifying degradation before it reaches operations</li>
+        <li>Administer production SQL databases supporting <span class="highlight-stat">500+ active records</span> — data integrity checks, validation logic, and performance testing under live workloads</li>
+        <li>Produce structured test documentation: SOPs, incident logs, test records, data-flow diagrams, and handover materials</li>
+      </ul>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-header">
+        <div>
+          <div class="exp-title">Systems Integration & Test Lead (Sole Lead)</div>
+          <div class="exp-company">Emdad Human Resources Company (Outsourced) · Riyadh, KSA (Remote)</div>
+        </div>
+        <div class="exp-date">Oct 2025 – Present</div>
+      </div>
+      <ul class="exp-bullets">
+        <li>Deployed as sole technical lead to diagnose and remediate a mission-critical government system failure: live API integration with <span class="highlight-stat">15% data error rate</span>, zero documentation, active production use</li>
+        <li>Conducted full end-to-end root-cause testing — identified three distinct fault categories in the server-side ingestion pipeline, rebuilt and validated the processing logic from scratch</li>
+        <li>Reduced error rate from 15% to <span class="highlight-stat">under 2%</span> (7× improvement) within 6 weeks through iterative test-fix-validate cycles — with <span class="highlight-stat">zero downtime</span> maintained throughout</li>
+        <li>Produced comprehensive test documentation: incident report, root-cause analysis, test case records, SOPs, and handover materials enabling independent client operation</li>
+      </ul>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-header">
+        <div>
+          <div class="exp-title">Technical Support Developer</div>
+          <div class="exp-company">Maura — MIT-Founded AI Startup · San Francisco, USA (Remote)</div>
+        </div>
+        <div class="exp-date">Aug 2023 – Jun 2024</div>
+      </div>
+      <ul class="exp-bullets">
+        <li>Tested and debugged an iOS application integrating <strong>ARKit hardware sensors</strong> with Firebase cloud backend — diagnosing hardware-software integration faults, performance regressions, and system-level bugs across distributed client environments</li>
+        <li>Built and validated production Graph RAG systems from scratch within a US engineering-culture team — no codebase, no documentation, full technical ownership and test responsibility</li>
+        <li>Cross-timezone coordination across UAE, Sweden, and USA — applying systematic fault-finding methodology with clear incident and test records in a US-standard engineering environment</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section class="skills" id="skills">
+  <div class="container">
+    <div class="section-title">Technical Skills</div>
+    <p class="section-sub">Active production capabilities — aligned to Dyson's Software & Hardware Test Engineer requirements</p>
+    <div class="skills-grid">
+      <div class="skill-card">
+        <div class="skill-label">Hardware Testing</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Hardware fault diagnosis</span>
+          <span class="skill-tag">Sensor integration</span>
+          <span class="skill-tag">Firmware validation</span>
+          <span class="skill-tag">IoT device interfaces</span>
+          <span class="skill-tag">PCB-level concepts</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-label">Software Testing</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Functional testing</span>
+          <span class="skill-tag">Regression testing</span>
+          <span class="skill-tag">API integration testing</span>
+          <span class="skill-tag">Root-cause analysis</span>
+          <span class="skill-tag">Error-case validation</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-label">Embedded & IoT</div>
+        <div class="skill-tags">
+          <span class="skill-tag">ARKit (sensor integration)</span>
+          <span class="skill-tag">Firebase</span>
+          <span class="skill-tag">Raspberry Pi concepts</span>
+          <span class="skill-tag">Embedded Linux</span>
+          <span class="skill-tag">Microcontroller basics</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-label">Networking & OS</div>
+        <div class="skill-tags">
+          <span class="skill-tag">TCP/IP · DNS · DHCP</span>
+          <span class="skill-tag">VPN</span>
+          <span class="skill-tag">Windows Server</span>
+          <span class="skill-tag">Linux Ubuntu/CentOS</span>
+          <span class="skill-tag">Bash scripting</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-label">Cloud & Virtualisation</div>
+        <div class="skill-tags">
+          <span class="skill-tag">AWS EC2/VPC/IAM/S3</span>
+          <span class="skill-tag">AWS Certified</span>
+          <span class="skill-tag">Docker basics</span>
+          <span class="skill-tag">Cloud monitoring</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-label">Databases & Pipelines</div>
+        <div class="skill-tags">
+          <span class="skill-tag">MySQL · PostgreSQL</span>
+          <span class="skill-tag">MSSQL · SQLite</span>
+          <span class="skill-tag">Data validation</span>
+          <span class="skill-tag">Pipeline integrity testing</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-label">Monitoring & Tooling</div>
+        <div class="skill-tags">
+          <span class="skill-tag">SolarWinds/Zabbix equiv.</span>
+          <span class="skill-tag">Postman API testing</span>
+          <span class="skill-tag">JIRA ticketing</span>
+          <span class="skill-tag">AnyDesk / RDP</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-label">Documentation</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Test plans & records</span>
+          <span class="skill-tag">SOPs</span>
+          <span class="skill-tag">Incident reports</span>
+          <span class="skill-tag">RCA documentation</span>
+          <span class="skill-tag">System architecture diagrams</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VALUES ALIGNMENT -->
+<section class="values" id="values">
+  <div class="container">
+    <div class="section-title">Values Alignment</div>
+    <p class="section-sub">Dyson's engineering culture — demonstrated through live work</p>
+    <div class="values-grid">
+      <div class="value-card">
+        <div class="value-name">Engineering Rigour</div>
+        <div class="value-body">Deployed alone into a live government system failure with zero documentation. Responded with end-to-end testing, accurate diagnosis, root-cause fix, and full documentation. Not a patch — a permanent solution.</div>
+      </div>
+      <div class="value-card">
+        <div class="value-name">Relentless Improvement</div>
+        <div class="value-body">Iterated through test-fix-validate cycles over 6 weeks to achieve a 7× error rate reduction. Each cycle documented, each fix verified, each result measured. That is the discipline Dyson products demand.</div>
+      </div>
+      <div class="value-card">
+        <div class="value-name">Ownership</div>
+        <div class="value-body">At Maura (MIT-founded), built and tested production systems from scratch — no codebase, no safety net. Full technical ownership under uncertainty is not a new concept. It is how I prefer to operate.</div>
+      </div>
+      <div class="value-card">
+        <div class="value-name">Innovation</div>
+        <div class="value-body">Background spanning hardware-software integration, ML systems (Oxford ML School), cloud infrastructure (AWS Certified), and embedded systems — cross-domain thinking that finds test gaps others miss.</div>
+      </div>
+      <div class="value-card">
+        <div class="value-name">Excellence</div>
+        <div class="value-body">McKinsey Forward Programme, Oxford ML Summer School, HPAIR Harvard Delegate — each from thousands of global applicants. The standard of performance those selections reflect is the standard I bring to every role.</div>
+      </div>
+      <div class="value-card">
+        <div class="value-name">US-Standard Engineering Culture</div>
+        <div class="value-body">Direct experience inside a US-culture, MIT-heritage startup — documentation discipline, engineering ownership, and production-standard testing in a cross-timezone team. Rare for engineers based in the UAE region.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROGRAMMES -->
+<section class="programmes" id="programmes">
+  <div class="container">
+    <div class="section-title">Selective Programmes & Certifications</div>
+    <p class="section-sub">Globally competitive selection — reflecting analytical rigour and engineering excellence</p>
+    <div class="prog-grid">
+      <div class="prog-card">
+        <div class="prog-icon">☁️</div>
+        <div class="prog-name">AWS Cloud Practitioner</div>
+        <div class="prog-desc">Certified cloud infrastructure, networking, and services fundamentals</div>
+      </div>
+      <div class="prog-card">
+        <div class="prog-icon">📊</div>
+        <div class="prog-name">McKinsey Forward Programme</div>
+        <div class="prog-desc">Global competitive selection — analytical problem-solving and structured decision frameworks</div>
+      </div>
+      <div class="prog-card">
+        <div class="prog-icon">🎓</div>
+        <div class="prog-name">Oxford ML Summer School</div>
+        <div class="prog-desc">University of Oxford — Generative AI & Machine Learning (OxML 2025)</div>
+      </div>
+      <div class="prog-card">
+        <div class="prog-icon">🏛️</div>
+        <div class="prog-name">HPAIR Harvard Delegate</div>
+        <div class="prog-desc">Harvard College Project for Asian & International Relations — selected globally</div>
+      </div>
+      <div class="prog-card">
+        <div class="prog-icon">💻</div>
+        <div class="prog-name">Meta Developer Certification</div>
+        <div class="prog-desc">Professional-grade software engineering and development standards</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROFILE -->
+<section class="profile" id="contact">
+  <div class="container">
+    <div class="section-title">Candidate Profile</div>
+    <p style="color:rgba(255,255,255,0.6); font-size:0.9rem; margin-bottom:1.5rem;">Available for immediate deployment · UAE-based · Defense & consumer technology ready</p>
+    <div class="profile-grid">
+      <div class="profile-item">
+        <div class="profile-icon">📞</div>
+        <div>
+          <div class="profile-label">Phone</div>
+          <div class="profile-value">+971 50 938 2514</div>
+        </div>
+      </div>
+      <div class="profile-item">
+        <div class="profile-icon">✉️</div>
+        <div>
+          <div class="profile-label">Email</div>
+          <div class="profile-value">georgevjr03@gmail.com</div>
+        </div>
+      </div>
+      <div class="profile-item">
+        <div class="profile-icon">📍</div>
+        <div>
+          <div class="profile-label">Location</div>
+          <div class="profile-value">Dubai, UAE</div>
+        </div>
+      </div>
+      <div class="profile-item">
+        <div class="profile-icon">🪪</div>
+        <div>
+          <div class="profile-label">Visa Status</div>
+          <div class="profile-value">Valid UAE Residence Visa — Immediate Start</div>
+        </div>
+      </div>
+      <div class="profile-item">
+        <div class="profile-icon">🚗</div>
+        <div>
+          <div class="profile-label">Driving</div>
+          <div class="profile-value">Valid UAE Driving License</div>
+        </div>
+      </div>
+      <div class="profile-item">
+        <div class="profile-icon">🌐</div>
+        <div>
+          <div class="profile-label">Languages</div>
+          <div class="profile-value">English · Hindi · Malayalam · Arabic (Basic)</div>
+        </div>
+      </div>
+      <div class="profile-item">
+        <div class="profile-icon">🎓</div>
+        <div>
+          <div class="profile-label">Education</div>
+          <div class="profile-value">B.Tech Computer Science & Engineering · IIIT Kottayam · 2021–2025</div>
+        </div>
+      </div>
+      <div class="profile-item">
+        <div class="profile-icon">🔒</div>
+        <div>
+          <div class="profile-label">Security</div>
+          <div class="profile-value">No criminal record · Background check ready · Nationality: Indian</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <strong>George Varughese</strong> · Software & Hardware Test Engineer Application · Dyson UAE · April 2026<br>
+  <span style="margin-top:0.4rem; display:inline-block;">B.Tech CSE · AWS Certified · McKinsey Forward · Oxford ML School · HPAIR Harvard Delegate</span>
+</footer>
+
+</body>
+</html>
